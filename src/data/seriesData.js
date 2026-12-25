@@ -30,6 +30,7 @@ export const profile = {
     'Shipped live authenticated full-stack rental platform (StayFinder) on Render and Tic-Tac-Toe on GitHub Pages.',
   ],
   portrait: './profile-3d-20.jpg',
+  portraitCutout: './profile-3d-cutout.png',
   portraitOriginal: './Profile.jpeg',
   tagline: ['Full-Stack Developer', 'B.Tech ECE', 'AI Learner'],
   quote: '"where logic meets allegiance i craft the future through code"',
