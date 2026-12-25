@@ -84,12 +84,12 @@ export default function OpeningSequence({ onDone }) {
         )}
       </AnimatePresence>
 
-      {/* Open borderless vertical portrait reveal (no circle!) */}
+      {/* Full 3:4 portrait rises cleanly from bottom and stops centered between title & PLAY */}
       <motion.div
         className="opening-portrait-wrap"
-        initial={{ opacity: 0, y: 24, scale: 0.94 }}
-        animate={beat >= 4 ? { opacity: 1, y: 0, scale: 1 } : {}}
-        transition={{ duration: 1.0, ease: EASE }}
+        initial={{ opacity: 0, y: 160 }}
+        animate={beat >= 4 ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 1.05, ease: EASE }}
       >
         <img src={profile.portrait} alt={profile.displayName} className="opening-portrait-img" />
       </motion.div>
@@ -105,7 +105,7 @@ export default function OpeningSequence({ onDone }) {
                   opacity: 1,
                   scale: 1,
                   letterSpacing: '0.04em',
-                  y: beat >= 4 ? '-26vh' : 0,
+                  y: beat >= 4 ? '-31vh' : 0,
                 }
               : {}
           }
@@ -121,7 +121,7 @@ export default function OpeningSequence({ onDone }) {
               ? {
                   opacity: 1,
                   letterSpacing: '0.34em',
-                  y: beat >= 4 ? '-26vh' : 0,
+                  y: beat >= 4 ? '-31vh' : 0,
                 }
               : {}
           }

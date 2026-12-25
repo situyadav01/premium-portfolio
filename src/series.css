@@ -259,10 +259,10 @@ a,
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: clamp(104px, 14vh, 138px);
   margin-inline: auto;
-  width: min(82vw, 480px);
-  height: 70svh;
+  width: min(88vw, 440px);
+  height: clamp(230px, 49svh, 450px);
   z-index: 5;
   display: flex;
   align-items: flex-end;
@@ -270,18 +270,19 @@ a,
   pointer-events: none;
 }
 .opening-portrait-img {
-  width: 100%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
-  object-position: center 14%;
-  /* Tight feathered mask removes EVERY rectangle edge against the crimson projector glow */
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  /* Wide edge-only feather keeps full head, shoulders, tie & suit jacket visible */
   -webkit-mask-image:
-    radial-gradient(ellipse 46% 56% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 88%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 98%);
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 84%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse 46% 56% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 88%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 98%);
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 84%, transparent 100%);
   mask-composite: intersect;
 }
 .opening-title-layer {
@@ -297,7 +298,7 @@ a,
 }
 .opening-name {
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 17vw, 12.5rem);
+  font-size: clamp(3.6rem, 12vw, 9.2rem);
   line-height: 0.82;
   color: var(--bone);
   text-shadow: 0 10px 45px rgba(0, 0, 0, 0.85);
@@ -313,12 +314,12 @@ a,
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 9vh;
+  bottom: clamp(28px, 5vh, 48px);
   z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   padding: 0 16px;
   text-align: center;
 }
@@ -2722,13 +2723,14 @@ a,
 
 @media (max-height: 680px) {
   .opening-portrait-wrap {
-    height: 60svh;
+    bottom: 92px;
+    height: clamp(180px, 46svh, 300px);
   }
   .opening-name {
-    font-size: clamp(3.4rem, 13vw, 7rem);
+    font-size: clamp(2.8rem, 10vw, 5.8rem);
   }
   .opening-bottom {
-    bottom: 5vh;
+    bottom: 18px;
     gap: 10px;
   }
   .opening-play-btn {
