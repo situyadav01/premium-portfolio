@@ -4,10 +4,38 @@ import { EASE, SectionHeading, Tilt } from './SeriesFx';
 
 export default function About() {
   const facts = [
-    { k: 'University', v: 'B.Tech, ECE (2029)', s: `${profile.college} · ${profile.university}` },
-    { k: 'Recognition', v: 'Microsoft AI Skill Fest', s: 'Earned multiple official badges' },
-    { k: 'Schooling', v: 'XII: 72.6% · X: 79.6%', s: 'Raja Singh College & Utkramit Uchch Vidyalaya' },
-    { k: 'Primary Stack', v: 'MERN + C++ / Java / Python', s: 'StayFinder deployed live on Render' },
+    {
+      k: 'University',
+      tag: 'Academic',
+      color: '#60a5fa',
+      delay: '0s',
+      v: 'B.Tech, ECE (2029)',
+      s: `${profile.college} · ${profile.university}`,
+    },
+    {
+      k: 'Status',
+      tag: 'Available',
+      color: '#22c55e',
+      delay: '0.55s',
+      v: 'Open to Internships',
+      s: 'Full-Stack · Frontend · Remote & Freelance',
+    },
+    {
+      k: 'Schooling',
+      tag: 'Milestone',
+      color: '#f59e0b',
+      delay: '1.1s',
+      v: 'XII: 72.6% · X: 79.6%',
+      s: 'Raja Singh College & Utkramit Uchch Vidyalaya',
+    },
+    {
+      k: 'What I Build',
+      tag: 'Active',
+      color: '#ff3d5a',
+      delay: '1.65s',
+      v: 'Full-Stack Web Apps',
+      s: 'HTML, CSS, JS, React, Node.js & MongoDB',
+    },
   ];
 
   return (
@@ -78,12 +106,19 @@ export default function About() {
               <motion.div
                 key={f.k}
                 className="fact-cell"
+                style={{ '--dot': f.color, '--dot-delay': f.delay }}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, ease: EASE }}
               >
-                <dt>{f.k}</dt>
+                <dt className="fact-head">
+                  <span className="fact-title-group">
+                    <span className="fact-dot" aria-hidden="true" />
+                    <span>{f.k}</span>
+                  </span>
+                  <span className="fact-meaning">{f.tag}</span>
+                </dt>
                 <dd className="fact-v">{f.v}</dd>
                 <dd className="fact-s">{f.s}</dd>
               </motion.div>

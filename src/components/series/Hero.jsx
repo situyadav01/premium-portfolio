@@ -184,8 +184,8 @@ export default function Hero({ onPlay, onGoTo, onResume }) {
               className="hero-float-chip chip-3"
               style={{ x: chipX, y: chipY }}
             >
-              <strong>React · Node · Mongo</strong>
-              <span>Primary Stack</span>
+              <strong>HTML · JS · React · Node</strong>
+              <span>Full-Stack Web Apps</span>
             </motion.div>
           </motion.div>
         </motion.div>
