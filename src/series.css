@@ -257,11 +257,12 @@ a,
 }
 .opening-portrait-wrap {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 0;
+  margin-inline: auto;
   width: min(82vw, 480px);
   height: 70svh;
-  transform: translateX(-50%);
   z-index: 5;
   display: flex;
   align-items: flex-end;
@@ -2481,8 +2482,9 @@ a,
 .series-toast {
   position: fixed;
   bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   z-index: 250;
   padding: 12px 22px;
   border-radius: 12px;
