@@ -128,11 +128,6 @@ export default function Skills() {
     setWebglOk(detectWebGL());
   }, []);
 
-  const cardCatId = activeCat === 'all' ? 'frontend' : activeCat;
-  const activeCardCat = skillCategories.find((c) => c.id === cardCatId) || skillCategories[0];
-  const cardSelected =
-    activeCardCat.skills.find((s) => s.name === selectedName) || activeCardCat.skills[0];
-
   const visibleSkills = useMemo(
     () => (activeCat === 'all' ? allSkills : allSkills.filter((s) => s.categoryId === activeCat)),
     [activeCat]
@@ -147,17 +142,13 @@ export default function Skills() {
     setSelectedName(visibleSkills[(idx + dir + visibleSkills.length) % visibleSkills.length].name);
   };
 
-  const switchView = (next) => {
-    setView(next);
-    if (next === 'genres' && activeCat === 'all') {
-      setActiveCat('frontend');
-    }
-  };
+  const catsToShow =
+    activeCat === 'all' ? skillCategories : skillCategories.filter((c) => c.id === activeCat);
 
   return (
     <section id="skills" ref={secRef} className="series-section">
       <SectionHeading
-        kicker="Genres · 16 Tools"
+        kicker="Genres · 17 Tools"
         title="Skills & Stack"
         aside={
           webglOk && (
@@ -165,14 +156,14 @@ export default function Skills() {
               <button
                 type="button"
                 className={`season-tab ${view === 'genres' ? 'is-active' : ''}`}
-                onClick={() => switchView('genres')}
+                onClick={() => setView('genres')}
               >
                 Genre Cards
               </button>
               <button
                 type="button"
                 className={`season-tab ${view === 'orbit' ? 'is-active' : ''}`}
-                onClick={() => switchView('orbit')}
+                onClick={() => setView('orbit')}
               >
                 3D Orbit
               </button>
@@ -183,24 +174,19 @@ export default function Skills() {
 
       <div className="gutter">
         <div className="skill-filter-strip">
-          {view === 'orbit' && (
-            <button
-              type="button"
-              className={`skill-pill-tab ${activeCat === 'all' ? 'is-active' : ''}`}
-              onClick={() => setActiveCat('all')}
-            >
-              All ({allSkills.length})
-            </button>
-          )}
+          <button
+            type="button"
+            className={`skill-pill-tab ${activeCat === 'all' ? 'is-active' : ''}`}
+            onClick={() => setActiveCat('all')}
+          >
+            All ({allSkills.length})
+          </button>
           {skillCategories.map((cat) => (
             <button
               key={cat.id}
               type="button"
-              className={`skill-pill-tab ${(view === 'genres' ? cardCatId : activeCat) === cat.id ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveCat(cat.id);
-                if (view === 'genres') setSelectedName(cat.skills[0].name);
-              }}
+              className={`skill-pill-tab ${activeCat === cat.id ? 'is-active' : ''}`}
+              onClick={() => setActiveCat(cat.id)}
             >
               <span className="skill-dot" style={{ background: cat.color }} />
               {cat.label} (0{cat.skills.length})
@@ -311,85 +297,37 @@ export default function Skills() {
             </aside>
           </div>
         ) : (
-          <div className="shelf-wrap">
-            <div className="shelf-meta-row">
-              <span>
-                Showing <strong style={{ color: activeCardCat.color }}>{activeCardCat.label}</strong>{' '}
-                (0{activeCardCat.skills.length} of {allSkills.length} skills)
-              </span>
-              <span className="shelf-hint">Click any card to inspect</span>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCardCat.id}
-                className="shelf-row"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.24, ease: EASE }}
-              >
-                {activeCardCat.skills.map((s) => {
-                  const isSel = s.name === cardSelected.name;
-                  return (
-                    <button
+          <div className="genre-grid">
+            {catsToShow.map((cat) => (
+              <div key={cat.id} className="genre-card">
+                <div className="genre-head">
+                  <span style={{ color: cat.color }}>{cat.label}</span>
+                  <span>0{cat.skills.length}</span>
+                </div>
+                <div className="genre-skills">
+                  {cat.skills.map((s) => (
+                    <a
                       key={s.name}
-                      type="button"
-                      onClick={() => setSelectedName(s.name)}
-                      className={`shelf-card ${isSel ? 'is-active' : ''}`}
-                      style={{ '--c': activeCardCat.color }}
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="genre-skill-row"
                     >
-                      <div className="shelf-card-top">
-                        <span className="shelf-code">{s.short}</span>
-                        <span className="genre-level">{s.level}</span>
-                      </div>
-                      <div className="shelf-card-body">
+                      <div className="genre-skill-top">
+                        <span className="genre-code" style={{ color: cat.color }}>
+                          {s.short}
+                        </span>
                         <strong>{s.name}</strong>
-                        <p>{s.summary}</p>
+                        <span className="genre-level">{s.level}</span>
+                        <ArrowUpRight size={13} className="genre-arrow" />
                       </div>
-                    </button>
-                  );
-                })}
-              </motion.div>
-            </AnimatePresence>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={cardSelected.name}
-                className="shelf-spotlight"
-                style={{ '--c': activeCardCat.color }}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: EASE }}
-              >
-                <div className="shelf-spot-main">
-                  <span className="shelf-spot-code">{cardSelected.short}</span>
-                  <div>
-                    <div className="shelf-spot-head">
-                      <h3>{cardSelected.name}</h3>
-                      <span className="shelf-spot-level">{cardSelected.level}</span>
-                    </div>
-                    <p>{cardSelected.summary}</p>
-                  </div>
+                      <p>{s.summary}</p>
+                      <small>Used in: {s.usedIn.join(' · ')}</small>
+                    </a>
+                  ))}
                 </div>
-                <div className="shelf-spot-aside">
-                  <div className="shelf-spot-tags">
-                    {cardSelected.usedIn.map((u) => (
-                      <small key={u}>{u}</small>
-                    ))}
-                  </div>
-                  <a
-                    href={cardSelected.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shelf-spot-link"
-                  >
-                    Official Docs <ArrowUpRight size={14} />
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            ))}
           </div>
         )}
       </div>

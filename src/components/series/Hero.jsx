@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, Download, Info, Play } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Code2, Download, Info, MapPin, Play, RefreshCw } from 'lucide-react';
 import { profile, projects } from '../../data/seriesData';
 import { EASE, Particles, SeriesMark, useFinePointer } from './SeriesFx';
 
@@ -32,11 +32,9 @@ export default function Hero({ onPlay, onGoTo, onResume }) {
   const py = useSpring(my, { stiffness: 60, damping: 18 });
   const rotY = useTransform(px, [-1, 1], [-4, 4]);
   const rotX = useTransform(py, [-1, 1], [3, -3]);
-  const chipX = useTransform(px, [-1, 1], [12, -12]);
-  const chipY = useTransform(py, [-1, 1], [8, -8]);
   const glowX = useTransform(px, [-1, 1], ['-5%', '5%']);
 
-  const meta = ['2025 – Present', 'B.Tech ECE', `${projects.length} Originals`, '16 Core Skills'];
+  const meta = ['2025 – Present', 'B.Tech ECE', `${projects.length} Originals`, '17 Core Skills'];
 
   return (
     <section
@@ -166,26 +164,40 @@ export default function Hero({ onPlay, onGoTo, onResume }) {
               />
             </motion.div>
 
+            {/* Spaced mantra cards orbiting cleanly around outer edges — each at its own gentle pace */}
+            <div className="hero-mantra-group" aria-label="Mindset">
+              {[
+                { word: 'LEARN', sub: 'Every day', color: '#60a5fa', Icon: BookOpen, cls: 'pos-learn', delay: 0.25 },
+                { word: 'BUILD', sub: 'Real apps', color: '#ff3d5a', Icon: Code2, cls: 'pos-build', delay: 0.38 },
+                { word: 'REPEAT', sub: 'Level up', color: '#22c55e', Icon: RefreshCw, cls: 'pos-repeat', delay: 0.5 },
+              ].map((m) => (
+                <motion.div
+                  key={m.word}
+                  className={`hero-mantra-card ${m.cls}`}
+                  style={{ '--mc': m.color }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.7, delay: m.delay, ease: EASE }}
+                >
+                  <span className="hero-mantra-icon" aria-hidden="true">
+                    <m.Icon size={13} strokeWidth={2} />
+                  </span>
+                  <span className="hero-mantra-copy">
+                    <strong>{m.word}</strong>
+                    <small>{m.sub}</small>
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
             <motion.div
-              className="hero-float-chip chip-1"
-              style={{ x: chipX, y: chipY }}
+              className="hero-loc-pill"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.55, ease: EASE }}
             >
-              <strong>StayFinder</strong>
-              <span>Live Full-Stack App</span>
-            </motion.div>
-            <motion.div
-              className="hero-float-chip chip-2"
-              style={{ x: chipY, y: chipX }}
-            >
-              <strong>GEC W. Champaran</strong>
-              <span>B.Tech ECE · &apos;29</span>
-            </motion.div>
-            <motion.div
-              className="hero-float-chip chip-3"
-              style={{ x: chipX, y: chipY }}
-            >
-              <strong>HTML · JS · React · Node</strong>
-              <span>Full-Stack Web Apps</span>
+              <MapPin size={12} strokeWidth={2.2} className="hero-loc-icon" aria-hidden="true" />
+              <span>{profile.location}</span>
             </motion.div>
           </motion.div>
         </motion.div>

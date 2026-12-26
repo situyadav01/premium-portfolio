@@ -22,8 +22,7 @@ export default function FinalCTA({ onReplay }) {
     }
   };
 
-  const ctas = [
-    { label: "Let's Build", href: `mailto:${profile.email}`, primary: true },
+  const links = [
     { label: 'GitHub', href: profile.links.github },
     { label: 'LinkedIn', href: profile.links.linkedin },
     { label: 'Instagram', href: profile.links.instagram },
@@ -63,14 +62,10 @@ export default function FinalCTA({ onReplay }) {
         <p className="final-note">
           Open to internships, freelance work, and good conversations. Feel free to reach out anytime.
         </p>
-        <div className="final-email-row">
-          <a href={`mailto:${profile.email}`} className="final-email-link">
-            {profile.email}
-          </a>
-          <button type="button" onClick={copyEmail} className="final-copy-btn">
-            {copied ? <Check size={13} /> : <Copy size={13} />}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
-          </button>
+
+        <div className="final-status-pill" role="status">
+          <span className="final-status-dot" aria-hidden="true" />
+          <span>Available for Internships &amp; Freelance &middot; Remote Friendly</span>
         </div>
       </motion.div>
 
@@ -81,17 +76,26 @@ export default function FinalCTA({ onReplay }) {
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: EASE, delay: 0.22 }}
       >
-        {ctas.map((c) => (
+        <a href={`mailto:${profile.email}`} className="final-btn primary">
+          <span>▶</span>
+          LET&apos;S BUILD
+        </a>
+
+        <button type="button" onClick={copyEmail} className="final-btn">
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+          <span>{copied ? 'EMAIL COPIED' : 'COPY EMAIL'}</span>
+        </button>
+
+        {links.map((c) => (
           <a
             key={c.label}
             href={c.href}
-            target={c.href.startsWith('http') ? '_blank' : undefined}
-            rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
-            className={c.primary ? 'final-btn primary' : 'final-btn'}
+            target="_blank"
+            rel="noreferrer"
+            className="final-btn"
           >
-            {c.primary && <span>▶</span>}
             {c.label.toUpperCase()}
-            {!c.primary && <span>↗</span>}
+            <span>↗</span>
           </a>
         ))}
       </motion.div>

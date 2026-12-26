@@ -34,7 +34,7 @@ export default function About() {
       color: '#ff3d5a',
       delay: '1.65s',
       v: 'Full-Stack Web Apps',
-      s: 'HTML, CSS, JS, React, Node.js & MongoDB',
+      s: 'HTML, CSS, JS, React, Node.js, MongoDB & SQL',
     },
   ];
 

@@ -119,7 +119,7 @@ export const sectionMeta = {
   skills: {
     nav: 'Skills',
     card: 'Tech Stack',
-    meta: '16 Tools · 4 Genres',
+    meta: '17 Tools · 5 Genres',
     glyph: '{ }',
     palette: { from: '#072227', via: '#0e4c56', to: '#040b0d', accent: '#2dd4bf' },
   },
@@ -267,7 +267,7 @@ export const topPicks = [
   { label: 'Frontend', title: 'React.js', detail: 'Component UI & hooks architecture', palette: { from: '#0c243a', via: '#164d7c', to: '#060a10', accent: '#38bdf8' } },
   { label: 'Backend', title: 'Node & Express', detail: 'REST APIs, auth & middleware', palette: { from: '#0e2b1d', via: '#1b5e3f', to: '#050c08', accent: '#34d399' } },
   { label: 'Game', title: 'Tic-Tac-Toe', detail: 'PvP & AI mode live on GitHub Pages', palette: { from: '#1a1242', via: '#342685', to: '#080614', accent: '#818cf8' } },
-  { label: 'Database', title: 'MongoDB', detail: 'Persistent document schemas & CRUD', palette: { from: '#102916', via: '#1e5c30', to: '#050b07', accent: '#4ade80' } },
+  { label: 'Database', title: 'MongoDB & SQL', detail: 'NoSQL schemas & relational SQL queries', palette: { from: '#102916', via: '#1e5c30', to: '#050b07', accent: '#4ade80' } },
   { label: 'Language', title: 'JavaScript', detail: 'ES6+, async logic & interactivity', palette: { from: '#332508', via: '#75530f', to: '#0b0803', accent: '#facc15' } },
   { label: 'Logic', title: 'C++ & Java', detail: 'OOP, STL & problem solving', palette: { from: '#2b132b', via: '#612861', to: '#0b050b', accent: '#e879f9' } },
   { label: 'Future', title: 'Python & AI', detail: 'Expanding into intelligent apps', palette: { from: '#0a202c', via: '#174864', to: '#050a0e', accent: '#22d3ee' } },
@@ -294,9 +294,9 @@ export const skillCategories = [
   },
   {
     id: 'backend',
-    label: 'Backend & DB',
+    label: 'Backend',
     color: '#60a5fa',
-    orbitRadius: 2.0,
+    orbitRadius: 2.08,
     tiltX: -0.52,
     tiltZ: 0.36,
     speed: -0.14,
@@ -304,7 +304,19 @@ export const skillCategories = [
       { name: 'Node.js', short: 'Nd', level: 'Intermediate', summary: 'Server-side JavaScript runtime for APIs, auth flows, and full-stack apps.', usedIn: ['StayFinder', 'MERN Chat App'], url: 'https://nodejs.org/' },
       { name: 'Express.js', short: 'Ex', level: 'Intermediate', summary: 'Routing, middleware pipelines, sessions, and RESTful CRUD endpoints.', usedIn: ['StayFinder', 'MERN Chat App'], url: 'https://expressjs.com/' },
       { name: 'REST APIs', short: 'API', level: 'Intermediate', summary: 'Designing clean HTTP endpoints connecting frontends with databases.', usedIn: ['StayFinder', 'MERN Chat App'], url: 'https://restfulapi.net/' },
+    ],
+  },
+  {
+    id: 'database',
+    label: 'Database',
+    color: '#34d399',
+    orbitRadius: 1.78,
+    tiltX: 0.62,
+    tiltZ: -0.42,
+    speed: 0.19,
+    skills: [
       { name: 'MongoDB', short: 'MG', level: 'Intermediate', summary: 'Schema design, document modeling, and persistent CRUD storage.', usedIn: ['StayFinder', 'MERN Chat App'], url: 'https://www.mongodb.com/' },
+      { name: 'SQL', short: 'SQL', level: 'Intermediate', summary: 'Relational database design, tables, joins, queries, and data management.', usedIn: ['Database Practice', 'Coursework'], url: 'https://www.w3schools.com/sql/' },
     ],
   },
   {
@@ -326,7 +338,7 @@ export const skillCategories = [
     id: 'tools',
     label: 'Tools',
     color: '#cbd5e1',
-    orbitRadius: 1.55,
+    orbitRadius: 1.44,
     tiltX: -0.18,
     tiltZ: -0.58,
     speed: -0.2,
@@ -382,11 +394,11 @@ export const introSlides = [
   },
   {
     kicker: 'The Stack',
-    title: '16 CORE TOOLS',
+    title: '17 CORE TOOLS',
     lines: [
       'From frontend craft to backend APIs and systems foundations',
       'Continuously deepening AI / ML and scalable engineering',
     ],
-    chips: ['React', 'Node.js', 'MongoDB', 'C++', 'Python', 'Java'],
+    chips: ['React', 'Node.js', 'MongoDB', 'SQL', 'C++', 'Python', 'Java'],
   },
 ];

@@ -19,7 +19,7 @@ const PICK_ICONS = {
   'React.js': Atom,
   'Node & Express': Server,
   'Tic-Tac-Toe': Gamepad2,
-  MongoDB: Database,
+  'MongoDB & SQL': Database,
   JavaScript: FileCode2,
   'C++ & Java': Braces,
   'Python & AI': Sparkles,

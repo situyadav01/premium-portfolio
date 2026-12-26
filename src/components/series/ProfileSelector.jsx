@@ -1,7 +1,14 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { BriefcaseBusiness, Sparkles, Terminal } from 'lucide-react';
 import { profile, viewerProfiles } from '../../data/seriesData';
 import { EASE } from './SeriesFx';
+
+const ROLE_AVATARS = {
+  recruiter: { Icon: BriefcaseBusiness, accent: '#60a5fa', bg: 'radial-gradient(circle at 50% 24%, #1d4ed8 0%, #0f1f4a 58%, #070a14 100%)' },
+  developer: { Icon: Terminal, accent: '#2dd4bf', bg: 'radial-gradient(circle at 50% 24%, #0f766e 0%, #0a2e33 58%, #060e10 100%)' },
+  creative: { Icon: Sparkles, accent: '#c084fc', bg: 'radial-gradient(circle at 50% 24%, #7e22ce 0%, #2d124d 58%, #0b0614 100%)' },
+};
 
 export function ProfileAvatar({ id, size = 'lg' }) {
   const p = viewerProfiles.find((v) => v.id === id) || viewerProfiles[0];
@@ -16,12 +23,31 @@ export function ProfileAvatar({ id, size = 'lg' }) {
       </span>
     );
   }
+  const role = ROLE_AVATARS[id];
+  if (!role) {
+    return (
+      <span
+        className={`profile-avatar ${cls} avatar-glyph`}
+        style={{ background: `linear-gradient(145deg, ${p.color}, #0b0b10 120%)` }}
+      >
+        <span>{p.glyph}</span>
+      </span>
+    );
+  }
+  const Icon = role.Icon;
+  const isLg = size === 'lg';
   return (
     <span
-      className={`profile-avatar ${cls} avatar-glyph`}
-      style={{ background: `linear-gradient(145deg, ${p.color}, #0b0b10 120%)` }}
+      className={`profile-avatar ${cls} avatar-role role-${id}`}
+      style={{ '--ra': role.accent, background: role.bg }}
     >
-      <span>{p.glyph}</span>
+      {isLg && <span className="avatar-role-grid" aria-hidden="true" />}
+      {isLg && <span className="avatar-role-glow" aria-hidden="true" />}
+      {isLg && <span className="avatar-role-ring" aria-hidden="true" />}
+      <span className="avatar-role-icon" aria-hidden="true">
+        <Icon size={isLg ? 44 : 16} strokeWidth={isLg ? 1.65 : 2} />
+      </span>
+      {isLg && id === 'developer' && <span className="avatar-dev-cursor" aria-hidden="true" />}
     </span>
   );
 }
